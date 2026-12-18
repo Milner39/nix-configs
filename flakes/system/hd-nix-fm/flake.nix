@@ -1,12 +1,13 @@
 {
   inputs = {
 
-    nixpkgs.url           =  "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url           =  "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url  =  "github:nixos/nixpkgs/nixos-unstable";
 
-    my-utils = {
-      url = github:Milner39/nix-utils/release-1.0;
-      inputs.nixpkgs.follows = "nixpkgs";
+    nix-modules = {
+      url = "github:Milner39/nix-modules/release-26.05";
+      inputs.nixpkgs.follows           =  "nixpkgs";
+      inputs.nixpkgs-unstable.follows  =  "nixpkgs-unstable";
     };
 
   };
@@ -23,7 +24,7 @@
   in {
     nixosConfigurations = {
 
-      "hd-nix-fm" = flakeTools.mkNixosConf {
+      default = flakeTools.mkNixosConf {
         hostname = "hd-nix-fm";
         system = "x86_64-linux";
         nixpkgs = {

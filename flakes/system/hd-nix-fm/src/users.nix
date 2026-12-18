@@ -14,8 +14,6 @@ lib.custom.users.mkUsersData {
         isSystemUser = true;
         home = "/root";
         #
-
-        
       };
 
       trusted = true;
@@ -28,14 +26,17 @@ lib.custom.users.mkUsersData {
       settings = {
         description = "Finn Milner";
         isNormalUser = true;
-        extraGroups = [ "wheel" "networkmanager" ];
+        extraGroups = [
+          "wheel"  # Sudo
+          "networkmanager"  # Network Config
+          "libvirtd" "kvm"  # Virtualisation
+        ];
+
+        openssh.authorizedKeys.keys = [
+        ];
 
         # ALWAYS CHANGE AFTER THE USER IS FIRST CREATED!!!
-        initialPassword = "";
-      };
-
-      password = {
-        passwd-persist.enable = true;
+        initialPassword = "tmp";
       };
 
       trusted = true;

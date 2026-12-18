@@ -22,20 +22,92 @@ in
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
 
-
-    # Import modules that can be configured under the `modules` option.
-    # This is a special function that recursively builds a "tree" of options 
-    # based on the directory structure of choice.
-    # https://github.com/Milner39/nix-utils
-    (inputs.my-utils.lib.${system}.mkOptionTreeFromDir {
-      configRoot = config;
-      optionTreeName = "modules";
-      modulesDir = lib.custom.fromRoot "modules/nixos";
-      specialArgs = args;
-    })
+    (inputs.nix-modules.lib.nixosModuleTree {})
 
     (import ./gui args)
-  ];
+   ];
+
+
+
+  # === Profiles ===
+
+  # None
+
+  # === Profiles ===
+
+
+  # === Hardware ===
+
+  modules.hardware.video.nvidia = {
+    enable = true;
+    open = true;
+  };
+
+  # === Hardware ===
+
+
+  # === Networking ===
+
+  networking.hostName = hostname;
+
+  modules.networking = {
+    backend.networkmanager.enable = true;
+    wireless.iwd.enable = true;
+  };
+
+  services.openssh.enable = true;
+
+  # === Networking ===
+
+
+  # === Locale ===
+
+  # Use default UK settings
+  modules.locale.enable = true;
+
+  # === Locale ===
+
+
+
+
+  # === Nix ===
+
+  nix = {
+    settings = {
+      trusted-users = args.usersData.trusted-users;
+
+      experimental-features = [ "nix-command" "flakes" ];
+      accept-flake-config = true;
+
+      cores = 0;  # Use all
+      max-jobs = "auto";
+
+      auto-optimise-store = true;
+    };
+
+    # Garbage collection
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 7d";
+    };
+  };
+
+  # Nix Helper
+  programs.nh = {
+    enable = true;
+    package = pkgs-unstable.nh;
+  };
+
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It‘s perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  system.stateVersion = "25.11"; # Did you read the comment?
+
+  # === Nix ===
+
 
 
 
@@ -53,13 +125,18 @@ in
 
   # === Bootloader ===
 
-  # Use SystemD bootloader
+  # Use Limine bootloader
   boot.loader = {
-    systemd-boot = {
+    limine = {
       enable = true;
+      efiSupport = true;
+      maxGenerations = 10;
 
-      # https://search.nixos.org/options?show=boot.loader.systemd-boot.editor&type=packages
-      editor = false;
+      # https://search.nixos.org/options?show=boot.loader.limine.enableEditor
+      enableEditor = false;
+
+
+      secureBoot.enable = false;
     };
 
     efi.canTouchEfiVariables = true;
@@ -81,64 +158,22 @@ in
     # mainline / stable  =  `pkgs.linuxPackages_latest`
     # latest LTS         =  `pkgs.linuxPackages`
     # specific version   =  `pkgs.linuxPackages_X_X`
-    kernelPackages = pkgs.linuxPackages;
+    kernelPackages = pkgs.linuxPackages_latest;
+
+    # So this host can build and run aarch64 derivations.
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
 
   # === Kernel ===
-
-
-  # === Hardware ===
-
-  # For proprietary firmware (fix WiFi cards)
-  hardware.enableRedistributableFirmware = true;
-
-
-  modules.hardware.video.nvidia = {
-    enable = true;
-  };
-
-  # === Hardware ===
-
-
-  # === Networking ===
-
-  networking = {
-    hostName = hostname;
-
-    # Enable networking
-    networkmanager = {
-      enable = true;
-      package = pkgs.networkmanager;
-
-      # WiFi options
-      wifi = {
-        powersave = false;
-        backend = "iwd";
-      };
-    };
-  };
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # === Networking ===
 
 
   # === Security ===
 
   security.polkit.enable = true;
 
-
-  modules.security.passwords.passwd-persist = {
-    enable = true;
-    users = args.usersData.passwd-persist-users;
-  };
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.login.enableGnomeKeyring = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
 
   # === Security ===
 
@@ -153,33 +188,16 @@ in
   # === Users ===
 
 
-  # === Locale ===
+  # === Fonts ===
 
-  time.timeZone = "Europe/London";
+  # modules.fonts.nerd-fonts = {
+  #   # all = true;  # For all NerdFonts
+  #   fonts = nf: with nf; [
+  #     jetbrains-mono
+  #   ];
+  # };
 
-  i18n = let
-    locale = "en_GB.UTF-8";
-  in
-  {
-    # defaultCharset = "UTF-8";
-    defaultLocale = locale;
-    extraLocaleSettings = {
-      LC_ADDRESS = locale;
-      LC_IDENTIFICATION = locale;
-      LC_MEASUREMENT = locale;
-      LC_MONETARY = locale;
-      LC_NAME = locale;
-      LC_NUMERIC = locale;
-      LC_PAPER = locale;
-      LC_TELEPHONE = locale;
-      LC_TIME = locale;
-    };
-  };
-
-  # Configure console keyMap
-  console.keyMap = "uk";
-
-  # === Locale ===
+  # === Fonts ===
 
 
   # === Audio ===
@@ -208,26 +226,24 @@ in
   environment.systemPackages = with pkgs; [
     # Version control
     git
-    gh
-
-    # Terminals
-    kitty
-
-    # Editors
-    vscode
 
     # Browsers
-    firefox
     brave
 
+    # Security
+    gnome-keyring
+    libsecret
+
     # Must haves
+    usbutils
+    brightnessctl
     pkgs-unstable.fastfetch
     pkgs-unstable.btop
   ];
 
   # Programs
   programs = {
-
+    steam.enable = true;
   };
 
   # === Global Environment ===
