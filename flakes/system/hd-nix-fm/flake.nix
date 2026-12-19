@@ -5,7 +5,7 @@
     nixpkgs-unstable.url  =  "github:nixos/nixpkgs/nixos-unstable";
 
     nix-modules = {
-      url = "github:Milner39/nix-modules/release-26.05";
+      url = "github:Milner39/nix-modules/release-26.11";
       inputs.nixpkgs.follows           =  "nixpkgs";
       inputs.nixpkgs-unstable.follows  =  "nixpkgs-unstable";
     };

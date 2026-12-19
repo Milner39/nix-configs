@@ -31,7 +31,7 @@ in
 
   # === Profiles ===
 
-  # None
+  modules.profiles.gaming.enable = true;
 
   # === Profiles ===
 
@@ -247,11 +247,5 @@ in
     pkgs-unstable.btop
   ];
 
-  # Programs
-  programs = {
-    steam.enable = true;
-  };
-
   # === Global Environment ===
-
 }
