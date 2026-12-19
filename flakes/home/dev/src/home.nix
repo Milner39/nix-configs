@@ -57,6 +57,8 @@ in
     shotcut
     mpv
     ncspot
+
+    discord
   ];
 
 
