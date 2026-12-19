@@ -56,9 +56,7 @@ in
     obs-studio
     shotcut
     mpv
-    pkgs-unstable.ncspot
-
-    inputs.cisco-packet-tracer.packages.${system}.cisco-packet-tracer
+    ncspot
   ];
 
 
@@ -102,7 +100,18 @@ in
 
   # Dev Tools
   modules.programs.dev = {
-    git.enable = true;
+    git = {
+      enable = true;
+      user.name = "Milner39";
+      user.email = "91906877+Milner39@users.noreply.github.com";
+    };
+    claude-desktop.enable = true;
+  };
+
+
+  # Networking
+  modules.programs.networking = {
+    cisco-packet-tracer.enable = true;
   };
 
 

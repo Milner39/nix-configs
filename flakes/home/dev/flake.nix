@@ -1,7 +1,7 @@
 {
   inputs = {
 
-    nixpkgs.url           =  "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url           =  "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url  =  "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
@@ -10,14 +10,9 @@
     };
 
     nix-modules = {
-      url = "github:Milner39/nix-modules/release-26.05";
+      url = "github:Milner39/nix-modules/release-26.11";
       inputs.nixpkgs.follows           =  "nixpkgs";
       inputs.nixpkgs-unstable.follows  =  "nixpkgs-unstable";
-    };
-
-    cisco-packet-tracer = {
-      url = "path:../../package/cisco-packet-tracer";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
   };

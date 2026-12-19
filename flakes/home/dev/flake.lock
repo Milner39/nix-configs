@@ -3,18 +3,56 @@
     "cisco-packet-tracer": {
       "inputs": {
         "nixpkgs": [
+          "nix-modules",
           "nixpkgs"
         ]
       },
       "locked": {
-        "path": "../../package/cisco-packet-tracer",
+        "path": "./packages/cisco-packet-tracer",
         "type": "path"
       },
       "original": {
-        "path": "../../package/cisco-packet-tracer",
+        "path": "./packages/cisco-packet-tracer",
         "type": "path"
       },
-      "parent": []
+      "parent": [
+        "nix-modules"
+      ]
+    },
+    "claude-desktop": {
+      "inputs": {
+        "claude-desktop-nix": "claude-desktop-nix"
+      },
+      "locked": {
+        "path": "./packages/claude-desktop",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/claude-desktop",
+        "type": "path"
+      },
+      "parent": [
+        "nix-modules"
+      ]
+    },
+    "claude-desktop-nix": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797679029,
+        "narHash": "sha256-Tj/HvwUb+DUJURXODCDWX16vZcNr645h9ZC+4L0526Y=",
+        "owner": "nmcbride",
+        "repo": "claude-desktop-nix",
+        "rev": "60e7f9d7f3c29ec5e8f674366cc7e6bb15007794",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nmcbride",
+        "repo": "claude-desktop-nix",
+        "rev": "60e7f9d7f3c29ec5e8f674366cc7e6bb15007794",
+        "type": "github"
+      }
     },
     "flake-parts": {
       "inputs": {
@@ -56,6 +94,8 @@
     },
     "nix-modules": {
       "inputs": {
+        "cisco-packet-tracer": "cisco-packet-tracer",
+        "claude-desktop": "claude-desktop",
         "flake-parts": "flake-parts",
         "nixpkgs": [
           "nixpkgs"
@@ -65,32 +105,32 @@
         ]
       },
       "locked": {
-        "lastModified": 1787512993,
-        "narHash": "sha256-3pGEZ0I+mQjakXDitNM+DvvruJlo8Apb+xAtTwISaLo=",
+        "lastModified": 1797690884,
+        "narHash": "sha256-NXGO9ZZWq1ZYa3YnQ74DHmELLBin8Nk+gZrQCSLTjXk=",
         "owner": "Milner39",
         "repo": "nix-modules",
-        "rev": "45adede46e504c1d8a4e3a4105e5205d6852a90b",
+        "rev": "c0c18821c97d42156a212f9b7e679480096853d6",
         "type": "github"
       },
       "original": {
         "owner": "Milner39",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "nix-modules",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1787414105,
-        "narHash": "sha256-WncT27+3BOkgTaJZLnCsf3LcYf9RXMuR9ONSN4rzQ7s=",
-        "owner": "nixos",
+        "lastModified": 1782723713,
+        "narHash": "sha256-oPXCU/SSUokcGaJREHibG1CBX3+s/W7orDWQOZDsEeQ=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a9e6d84f9c2f9012f5fe7d964a7851352300e61a",
+        "rev": "b5aa0fbd538984f6e3d201be0005b4463d8b09f8",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-26.05",
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -126,12 +166,27 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "cisco-packet-tracer": "cisco-packet-tracer",
         "home-manager": "home-manager",
         "nix-modules": "nix-modules",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
     }
